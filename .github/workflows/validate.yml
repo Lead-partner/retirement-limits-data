@@ -23,3 +23,4 @@ jobs:
         run: |
           python3 scripts/validate.py
           node tests/test_loader.js
+          python3 -m unittest discover -s tests -p 'test_*.py'

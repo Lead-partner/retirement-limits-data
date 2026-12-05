@@ -7,15 +7,17 @@
 | Field | Type | Meaning |
 |-------|------|---------|
 | `name` | string | Machine name, `us-retirement-limits` |
-| `version` | string | Dataset version, currently `2026.1.0` |
-| `retrieved_date` | string | ISO date the sources were read, `YYYY-MM-DD` |
+| `version` | string | Dataset version, currently `2027.1.0` |
+| `retrieved_date` | string | Latest source retrieval date, `YYYY-MM-DD`; individual sources retain their own dates |
+| `last_updated` | string | ISO date the dataset was last updated |
+| `coverage_years` | object | Inclusive `[first_year, last_year]` for each yearly table |
 | `license_data` | string | `CC-BY-4.0` |
 | `license_code` | string | `MIT` |
 | `disclaimer` | string | Required warning text |
 
 ## `ira_contribution_limits[]`
 
-One object per calendar year, 1997–2026.
+One object per calendar year, 1997–2027.
 
 | Field | Type | Meaning |
 |-------|------|---------|
@@ -31,7 +33,7 @@ Years before 1997 are omitted on purpose. Publication 590-A lists "$2,250" for "
 
 ## `employer_plan_limits[]`
 
-One object per calendar year, 1987–2026. The § 402(g) elective-deferral limit applies in the aggregate to 401(k), 403(b), governmental 457(b), and TSP employee deferrals.
+One object per calendar year, 1987–2027. The § 402(g) elective-deferral limit applies in the aggregate to 401(k), 403(b), governmental 457(b), and TSP employee deferrals.
 
 | Field | Type | Meaning |
 |-------|------|---------|
@@ -45,7 +47,7 @@ Employer matching and automatic contributions do not count toward § 402(g) but 
 
 ## `simple_plan_limits[]`
 
-SIMPLE IRA and SIMPLE 401(k) salary-reduction limits, 1997–2026, with the regular (not 110%) elective limit. The higher limit that applies to certain smaller eligible employers under SECURE 2.0 ($18,100 for 2026) is described in the row notes, not as a separate column.
+SIMPLE IRA and SIMPLE 401(k) salary-reduction limits, 1997–2027, with the regular elective limit. The higher limit that applies to certain smaller eligible employers under SECURE 2.0 ($18,100 for 2026; $19,100 for 2027) is described in the row notes, not as a separate column.
 
 ## `rmd_uniform_lifetime`
 

@@ -2,8 +2,8 @@ cff-version: 1.2.0
 title: US retirement limits data
 message: If you use this dataset, please cite it and the official sources it restates.
 type: dataset
-version: 2026.1.0
-date-released: "2026-11-13"
+version: 2027.1.0
+date-released: "2026-12-05"
 license: CC-BY-4.0
 authors:
   - name: Lead Partner AS

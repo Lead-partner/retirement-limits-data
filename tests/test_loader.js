@@ -10,7 +10,7 @@ import {
 import assert from "node:assert/strict";
 
 const d = loadDataset();
-if (d.meta.version !== "2026.1.0") throw new Error("version");
+if (d.meta.version !== "2027.1.0") throw new Error("version");
 if (iraLimit(2026, 49).applicable_limit !== 7500) throw new Error("IRA 49");
 if (iraLimit(2026, 62).applicable_limit !== 8600) throw new Error("IRA 62");
 if (employerPlanLimit(2026).elective_deferral_402g !== 24500) throw new Error("402g");
@@ -36,4 +36,20 @@ for (const age of [-1, 55.5, 120.5, "55", null, undefined, true, NaN, Infinity])
   assert.throws(() => singleLifeExpectancy(age), /age must be a non-negative integer/);
 }
 if (metalFineness("silver").minimum_fineness !== 0.999) throw new Error("silver");
+
+assert.equal(iraLimit(2027, 49).applicable_limit, 7500);
+assert.equal(iraLimit(2027, 50).applicable_limit, 8600);
+const emp2027 = employerPlanLimit(2027);
+for (const [field, expected] of Object.entries({
+  elective_deferral_402g: 25500, catch_up_age_50_414v: 8500,
+  catch_up_age_60_63_414v: 11750, annual_additions_415c: 75000,
+  tsp_catch_up_age_50: 8500, tsp_catch_up_age_60_63: 11750,
+})) assert.equal(emp2027[field], expected, field);
+const simple2027 = d.simple_plan_limits.find((row) => row.year === 2027);
+assert.equal(simple2027.elective_deferral, 17500);
+assert.equal(simple2027.catch_up_age_50_414v, 4000);
+assert.equal(simple2027.catch_up_age_60_63_414v, 5250);
+for (const year of [2020, 2021, 2022]) {
+  assert.equal(d.simple_plan_limits.find((row) => row.year === year).catch_up_age_50_414v, 3000);
+}
 console.log("js loader ok");

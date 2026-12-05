@@ -32,14 +32,22 @@ def check(cond: bool, msg: str) -> None:
 def main() -> int:
     dataset = load_dataset()
     meta = dataset["meta"]
-    check(meta["retrieved_date"] == "2026-11-13", "unexpected retrieved_date")
+    check(meta["retrieved_date"] == "2026-12-05", "unexpected retrieved_date")
+    check(meta["version"] == "2027.1.0", "dataset version")
+    check(meta["last_updated"] == "2026-12-05", "last_updated")
+    for name, start in (("ira_contribution_limits", 1997), ("employer_plan_limits", 1987), ("simple_plan_limits", 1997)):
+        check(meta["coverage_years"][name] == [start, 2027], f"coverage {name}")
+        for row in dataset[name]:
+            if row["year"] == 2027:
+                check(row["sources"][0]["url"].endswith("/n-26-66.pdf"), f"2027 notice {name}")
+                check(all(s["retrieved_date"] == "2026-12-05" for s in row["sources"]), f"2027 retrieval {name}")
     check(meta["license_data"] == "CC-BY-4.0", "data license")
     check(meta["license_code"] == "MIT", "code license")
     check("disclaimer" in meta and len(meta["disclaimer"]) > 80, "missing disclaimer")
 
     ira = dataset["ira_contribution_limits"]
     years = [r["year"] for r in ira]
-    check(years == list(range(1997, 2027)), f"IRA years {years[0]}-{years[-1]}")
+    check(years == list(range(1997, 2028)), f"IRA years {years[0]}-{years[-1]}")
     for row in ira:
         check(isinstance(row["contribution_limit"], int) and row["contribution_limit"] > 0, f"IRA limit {row['year']}")
         check(row["sources"] and all(s.get("url") and s.get("retrieved_date") for s in row["sources"]), f"IRA sources {row['year']}")
@@ -62,6 +70,7 @@ def main() -> int:
         2024: (7000, 1000),
         2025: (7000, 1000),
         2026: (7500, 1100),
+        2027: (7500, 1100),
     }
     by_year = {r["year"]: r for r in ira}
     for year, (limit, catch) in anchors.items():
@@ -69,7 +78,7 @@ def main() -> int:
         check(by_year[year]["catch_up_age_50"] == catch, f"IRA {year} catch-up")
 
     emp = {r["year"]: r for r in dataset["employer_plan_limits"]}
-    check(list(emp) == list(range(1987, 2027)), "employer year range")
+    check(list(emp) == list(range(1987, 2028)), "employer year range")
     emp_anchors = {
         1987: (7000, None, None, None),
         1990: (7979, None, None, None),
@@ -77,6 +86,7 @@ def main() -> int:
         2022: (20500, 6500, None, 61000),
         2025: (23500, 7500, 11250, 70000),
         2026: (24500, 8000, 11250, 72000),
+        2027: (25500, 8500, 11750, 75000),
     }
     for year, (elective, c50, c60, add) in emp_anchors.items():
         r = emp[year]
@@ -90,7 +100,7 @@ def main() -> int:
 
     # 402(g) should never fall year-over-year in this official series
     prev = None
-    for year in range(1987, 2027):
+    for year in range(1987, 2028):
         val = emp[year]["elective_deferral_402g"]
         if prev is not None:
             check(val >= prev, f"402(g) dropped {year-1}->{year}: {prev}->{val}")
@@ -101,6 +111,18 @@ def main() -> int:
     check(simple[2026]["elective_deferral"] == 17000, "SIMPLE 2026")
     check(simple[2026]["catch_up_age_50_414v"] == 4000, "SIMPLE catch-up 2026")
     check(simple[2026]["catch_up_age_60_63_414v"] == 5250, "SIMPLE 60-63 2026")
+
+    check(list(simple) == list(range(1997, 2028)), "SIMPLE year range")
+    check(simple[2027]["elective_deferral"] == 17500, "SIMPLE 2027")
+    check(simple[2027]["catch_up_age_50_414v"] == 4000, "SIMPLE catch-up 2027")
+    check(simple[2027]["catch_up_age_60_63_414v"] == 5250, "SIMPLE 60-63 2027")
+    for year in (2020, 2021, 2022):
+        check(simple[year]["catch_up_age_50_414v"] == 3000, f"corrected SIMPLE catch-up {year}")
+    check(emp[2027]["tsp_catch_up_age_50"] == 8500, "TSP catch-up 2027")
+    check(emp[2027]["tsp_catch_up_age_60_63"] == 11750, "TSP 60-63 2027")
+    check(ira_limit(2027, age=49)["applicable_limit"] == 7500, "loader IRA 2027 under 50")
+    check(ira_limit(2027, age=50)["applicable_limit"] == 8600, "loader IRA 2027 age 50")
+    check(employer_plan_limit(2027)["elective_deferral_402g"] == 25500, "loader 402g 2027")
 
     rmd_rows = dataset["rmd_uniform_lifetime"]["rows"]
     check(len(rmd_rows) == 49, f"RMD row count {len(rmd_rows)}")
@@ -160,13 +182,28 @@ def main() -> int:
         check(int(csv_row["year"]) == json_row["year"], "IRA csv year")
         check(int(csv_row["contribution_limit"]) == json_row["contribution_limit"], "IRA csv limit")
         check(csv_row["source_url"].startswith("https://"), f"IRA csv source {csv_row['year']}")
-        check(csv_row["retrieved_date"] == "2026-11-13", "IRA csv date")
+        check(csv_row["retrieved_date"] == ("2026-12-05" if int(csv_row["year"]) == 2027 else "2026-11-13"), "IRA csv date")
 
     emp_csv = csv_rows("employer-plan-limits.csv")
     check(len(emp_csv) == len(emp), "employer csv length")
     for csv_row in emp_csv:
         check(csv_row["source_url"].startswith("https://"), "employer csv source")
-        check(csv_row["retrieved_date"] == "2026-11-13", "employer csv date")
+        check(csv_row["retrieved_date"] == ("2026-12-05" if int(csv_row["year"]) == 2027 else "2026-11-13"), "employer csv date")
+
+    for name, filename in (("ira_contribution_limits", "ira-contribution-limits.csv"),
+                           ("employer_plan_limits", "employer-plan-limits.csv"),
+                           ("simple_plan_limits", "simple-plan-limits.csv")):
+        rows = csv_rows(filename)
+        check(len(rows) == len(dataset[name]), f"{filename} row count")
+        for csv_row, json_row in zip(rows, dataset[name]):
+            for field, value in csv_row.items():
+                if field == "source_url":
+                    expected = json_row["sources"][0]["url"]
+                elif field == "retrieved_date":
+                    expected = json_row["sources"][0]["retrieved_date"]
+                else:
+                    expected = "" if json_row[field] is None else str(json_row[field])
+                check(value == expected, f"{filename} {csv_row['year']} {field} differs from JSON")
 
     rmd_csv = csv_rows("rmd-uniform-lifetime.csv")
     check(len(rmd_csv) == 49, "RMD csv length")

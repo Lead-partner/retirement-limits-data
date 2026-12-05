@@ -2,14 +2,14 @@
 
 A small, sourced dataset of official United States retirement figures:
 
-- IRA contribution and age-50 catch-up limits, 1997–2026
-- 401(k) / 403(b) / governmental 457(b) / TSP elective-deferral, catch-up, and § 415(c) annual-additions limits, 1987–2026
-- SIMPLE plan limits, 1997–2026
+- IRA contribution and age-50 catch-up limits, 1997–2027
+- 401(k) / 403(b) / governmental 457(b) / TSP elective-deferral, catch-up, and § 415(c) annual-additions limits, 1987–2027
+- SIMPLE plan limits, 1997–2027
 - The IRS Uniform Lifetime Table used to compute required minimum distributions (distribution years 2022 onward)
 - The IRS Single Life Expectancy Table (Table I) for beneficiaries, ages 0–120+ (distribution years 2022 onward)
 - The IRC § 408(m) rules for IRA-eligible coins and bullion, plus the CME Group contract-market fineness minima that the statute incorporates by reference
 
-Every row carries a primary-source URL and the date it was retrieved (13 November 2026). The figures are restated from IRS notices and publications, the official TSP historical table, Treasury regulations, the U.S. Code, and CME Group rulebooks. Nothing here is estimated or crowd-sourced.
+Every row carries a primary-source URL and its retrieval date. Historical sources were retrieved on 13 November 2026; 2027 sources and corrected 2020–2022 SIMPLE rows were retrieved on 5 December 2026. The figures are restated from IRS notices and publications, the official TSP historical table, Treasury regulations, the U.S. Code, and CME Group rulebooks.
 
 This is not tax, legal, or investment advice, and it is not an official IRS or Treasury publication. Confirm any figure you rely on against the cited source. Contribution limits can also be reduced by taxable compensation, income phase-outs, plan terms, and aggregation rules that are not fully encoded in these files.
 
@@ -75,6 +75,10 @@ IRC § 408(m) generally treats an IRA's purchase of a collectible (including a m
 
 The CSV records the CME Group (COMEX / NYMEX) delivery minima as they stood when we read the rulebooks on 13 November 2026: gold 995, silver 999, platinum 99.95%, palladium 99.95%. Exchange rules can change. The file does not decide whether any particular coin or bar is IRA-eligible.
 
+## Example use
+
+The Uniform Lifetime Table in `data/rmd-uniform-lifetime.csv` powers a free [RMD calculator](https://goldiraaccounts.net/rmd-calculator/) maintained by the same publisher. It does not project future balances; it divides a prior year-end balance by the table divisor. An embeddable version (an iframe with a short attribution link) and its copy-paste snippet are on that page.
+
 ## License
 
 - Data in `data/` is [CC BY 4.0](LICENSE-DATA). Please attribute this repository and keep the source citations.
@@ -89,17 +93,27 @@ This dataset is **not** published to npm or PyPI. Clone the repository, or copy 
 python3 scripts/build_dataset.py
 python3 scripts/validate.py
 node tests/test_loader.js
+python3 -m unittest discover -s tests -p 'test_*.py'
+python3 scripts/crosscheck.py
 ```
 
-GitHub Actions runs the same commands on every push and pull request, and fails if the generated CSVs do not match the committed files.
+The repository includes a GitHub Actions workflow, [`validate.yml`](.github/workflows/validate.yml), that runs the build, structural validation, and offline tests and fails if generated data differs from the committed files. While Actions is turned off for this repository, the maintainer runs the same commands locally before each release: `python3 scripts/build_dataset.py && git diff --exit-code -- data`; `python3 scripts/validate.py`; `node tests/test_loader.js`; `python3 -m unittest discover -s tests -p 'test_*.py'`. Those checks establish internal consistency, not historical accuracy.
+
+`crosscheck.py` downloads and extracts separate official publications and compares every populated contribution-limit value by year and field against a source different from the CSV row's primary URL. See [`VERIFICATION.md`](VERIFICATION.md) for the generated results, including every mismatch and value without usable second-source evidence. This check does not verify RMD tables, metals, eligibility rules, or notes. IRA totals are checked by arithmetic from source components. Sources are cached in `.cache/` for up to 24 hours; pass `--refresh` to redownload. PDF extraction uses `pdftotext` (Poppler), or optional `pypdf`; without either, PDF comparisons are explicitly reported as unavailable.
+
+## Maintenance
+
+When the IRS publishes next year's limits each fall, a dataset release follows. The repository includes [`sources.yml`](.github/workflows/sources.yml), a weekly workflow, for when Actions is enabled. It checks source links and runs the independent cross-check; it can also be run manually. Until then, the source-link check and cross-check are run manually before each release. Mismatches fail the check. In the source-link check, HTTP 403 or TLS/connection errors from `irs.gov` or `cmegroup.com` (including subdomains) after retries with a browser-like User-Agent are warnings: "bot-protected host; resolution unverified from CI". Other HTTP errors and failures from every other host remain errors. Unavailable comparisons are reported explicitly. Each workflow run saves its verification report as a workflow artifact; the committed [`VERIFICATION.md`](VERIFICATION.md) is a dated snapshot showing the date of the last run.
+
+To report an error, open a repository issue with the table, year, field, and an official source supporting the correction.
 
 ## Updating for a new tax year
 
-When the IRS publishes the next COLA notice (usually in November):
+When the IRS publishes the next COLA notice:
 
-1. Add the new year's figures to `scripts/build_dataset.py`, citing the notice, the IRS COLA page, and the matching TSP bulletin.
+1. Add the new year's figures to `scripts/build_dataset.py`, citing available official sources. Use the IRS notice for TSP's shared limits if TSP has not yet tabulated that year, and document this in `SOURCES.md`. Leave unsupported columns blank.
 2. Run the build and validation commands above.
-3. Bump `meta.version` and `retrieved_date`.
+3. Bump the version, coverage years, `last_updated`, and latest `retrieved_date`; retain individual historical retrieval dates. Update `CITATION.cff` and `CHANGELOG.md`, and run `python3 scripts/crosscheck.py --refresh` to update `VERIFICATION.md`.
 4. Open a pull request. Do not invent a figure that is not in a primary source.
 
 ## Disclaimer
