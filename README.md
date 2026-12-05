@@ -99,7 +99,7 @@ GitHub Actions runs the build, structural validation, and offline tests on every
 
 ## Maintenance
 
-When the IRS publishes next year's limits each fall, a dataset release follows. The weekly [`sources.yml`](.github/workflows/sources.yml) workflow checks source links and runs the independent cross-check; it can also be run manually. Mismatches fail the check. An IRS HTTP 403 after retries with a browser-like User-Agent is a warning, with unavailable comparisons reported explicitly. Each run saves its verification report as a workflow artifact; the committed report is a dated snapshot.
+When the IRS publishes next year's limits each fall, a dataset release follows. The weekly [`sources.yml`](.github/workflows/sources.yml) workflow checks source links and runs the independent cross-check; it can also be run manually. Mismatches fail the check. In the source-link check, HTTP 403 or TLS/connection errors from `irs.gov` or `cmegroup.com` (including subdomains) after retries with a browser-like User-Agent are warnings: "bot-protected host; resolution unverified from CI". Other HTTP errors and failures from every other host remain errors. Unavailable comparisons are reported explicitly. Each run saves its verification report as a workflow artifact; the committed report is a dated snapshot.
 
 To report an error, open a repository issue with the table, year, field, and an official source supporting the correction.
 

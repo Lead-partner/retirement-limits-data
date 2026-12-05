@@ -1,15 +1,16 @@
 """Offline regression tests for the independent checker, not dataset anchors."""
 
+import ssl
 import sys
 import unittest
 from pathlib import Path
 from unittest.mock import patch
-from urllib.error import HTTPError
+from urllib.error import HTTPError, URLError
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from crosscheck import Evidence, compare, parse_cola_pdf, parse_notice, parse_news
 from check_sources import check
-from source_utils import BROWSER_UA, request
+from source_utils import BROWSER_UA, is_bot_protected_host, request
 
 
 class CrosscheckTests(unittest.TestCase):
@@ -72,12 +73,39 @@ class CrosscheckTests(unittest.TestCase):
         self.assertEqual(evidence.values["simple", 2027, "catch_up_age_60_63_414v"][0][0], 5250)
         self.assertEqual(evidence.values["employer", 2027, "catch_up_age_60_63_414v"][0][0], 11750)
 
-    def test_irs_403_is_warning_but_404_is_failure(self):
-        url = "https://www.irs.gov/example"
-        with patch("check_sources.request", side_effect=HTTPError(url, 403, "Forbidden", {}, None)):
-            self.assertEqual(check(url)[0], "warning")
-        with patch("check_sources.request", side_effect=HTTPError(url, 404, "Missing", {}, None)):
-            self.assertEqual(check(url)[0], "error")
+    def test_bot_protected_host_matching(self):
+        for host in ("irs.gov", "www.irs.gov", "cmegroup.com", "www.cmegroup.com",
+                     "WWW.CMEGROUP.COM", "sub.cmegroup.com"):
+            with self.subTest(host=host):
+                self.assertTrue(is_bot_protected_host(f"https://{host}/example"))
+        for url in ("https://example.com/irs.gov", "https://notirs.gov/",
+                    "https://notcmegroup.com/", "https://irs.gov.example.com/",
+                    "https://cmegroup.com.example.com/", "https://cmegroup.com@example.com/",
+                    "/relative/path"):
+            with self.subTest(url=url):
+                self.assertFalse(is_bot_protected_host(url))
+
+    def test_bot_protected_failures_warn_only_for_allowed_hosts_and_errors(self):
+        for host in ("www.irs.gov", "www.cmegroup.com", "example.com",
+                     "cmegroup.com.example.com"):
+            url = f"https://{host}/example"
+            protected = host in ("www.irs.gov", "www.cmegroup.com")
+            failures = (
+                (HTTPError(url, 403, "Forbidden", {}, None), protected),
+                (HTTPError(url, 404, "Missing", {}, None), False),
+                (HTTPError(url, 500, "Server error", {}, None), False),
+                (URLError(ssl.SSLError("TLS failure")), protected),
+                (ssl.SSLError("TLS failure"), protected),
+                (ConnectionError("Connection failed"), protected),
+                (TimeoutError("Timed out"), protected),
+            )
+            for failure, warning in failures:
+                with self.subTest(host=host, failure=failure):
+                    with patch("check_sources.request", side_effect=failure):
+                        status, detail = check(url)
+                    self.assertEqual(status, "warning" if warning else "error")
+                    if warning:
+                        self.assertEqual(detail, f"{url}: bot-protected host; resolution unverified from CI")
 
     def test_403_retries_with_browser_user_agent(self):
         url = "https://www.irs.gov/example"

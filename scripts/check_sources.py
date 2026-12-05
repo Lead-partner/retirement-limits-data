@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check all dataset source URLs; IRS 403 after retry is a CI warning."""
+"""Check source URLs; IRS/CME 403 or TLS/connection errors warn after retries."""
 
 from __future__ import annotations
 
@@ -7,7 +7,7 @@ import concurrent.futures
 import json
 import urllib.error
 
-from source_utils import ROOT, is_irs, request
+from source_utils import ROOT, is_bot_protected_host, request
 
 
 def source_urls(node):
@@ -27,10 +27,12 @@ def check(url):
         request(url)
         return "ok", url
     except urllib.error.HTTPError as exc:
-        if exc.code == 403 and is_irs(url):
-            return "warning", f"{url}: IRS HTTP 403 after browser-UA retries; resolution unverified"
+        if exc.code == 403 and is_bot_protected_host(url):
+            return "warning", f"{url}: bot-protected host; resolution unverified from CI"
         return "error", f"{url}: {exc}"
     except (OSError, urllib.error.URLError) as exc:
+        if is_bot_protected_host(url):
+            return "warning", f"{url}: bot-protected host; resolution unverified from CI"
         return "error", f"{url}: {exc}"
 
 

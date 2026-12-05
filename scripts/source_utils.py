@@ -15,9 +15,10 @@ BROWSER_UA = ("Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
               "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36")
 
 
-def is_irs(url: str) -> bool:
+def is_bot_protected_host(url: str) -> bool:
     host = urllib.parse.urlparse(url).hostname or ""
-    return host == "irs.gov" or host.endswith(".irs.gov")
+    return any(host == domain or host.endswith("." + domain)
+               for domain in ("irs.gov", "cmegroup.com"))
 
 
 def request(url: str) -> bytes:
