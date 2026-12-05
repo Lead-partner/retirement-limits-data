@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Build canonical dataset.json and derived CSVs from sourced official figures.
 
-Every dollar amount in this file was read from a primary source on 2026-11-13
-(Europe/Oslo). Do not add a figure here without a source URL.
+Historical sources were read on 2026-11-13; 2027 sources on 2026-12-05.
+Do not add a figure here without a source URL.
 """
 
 from __future__ import annotations
@@ -14,9 +14,15 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
 RETRIEVED = "2026-11-13"
+UPDATED = "2026-12-05"
 
 # Official source URLs (retrieved 2026-11-13)
 SRC = {
+    "n_26_66": "https://www.irs.gov/pub/irs-drop/n-26-66.pdf",
+    "ir_2026_136": "https://www.irs.gov/newsroom/401k-limit-increases-to-25500-for-2027-ira-limit-remains-7500",
+    "n_19_59": "https://www.irs.gov/pub/irs-drop/n-19-59.pdf",
+    "n_20_79": "https://www.irs.gov/pub/irs-drop/n-20-79.pdf",
+    "n_21_61": "https://www.irs.gov/pub/irs-drop/n-21-61.pdf",
     "cola_page": "https://www.irs.gov/retirement-plans/cola-increases-for-dollar-limitations-on-benefits-and-contributions",
     "cola_pdf": "https://www.irs.gov/pub/foia/ig/tege/cola-table-dci005ma4578824.pdf",
     "n_25_67": "https://www.irs.gov/pub/irs-drop/n-25-67.pdf",
@@ -46,8 +52,13 @@ DISCLAIMER = (
 )
 
 
-def srcs(*keys: str) -> list[dict]:
+def srcs(*keys: str, retrieved: str = RETRIEVED) -> list[dict]:
     labels = {
+        "n_26_66": "IRS Notice 2026-66",
+        "ir_2026_136": "IRS IR-2026-136 (12 Nov 2026)",
+        "n_19_59": "IRS Notice 2019-59 (2020 limits)",
+        "n_20_79": "IRS Notice 2020-79 (2021 limits)",
+        "n_21_61": "IRS Notice 2021-61 (2022 limits)",
         "cola_page": "IRS COLA increases for dollar limitations (web table)",
         "cola_pdf": "IRS Prior Years COLA Tables PDF",
         "n_25_67": "IRS Notice 2025-67",
@@ -66,7 +77,7 @@ def srcs(*keys: str) -> list[dict]:
         "cmeg_pall": "CME Group NYMEX Rulebook Chapter 106 (Palladium Futures)",
     }
     return [
-        {"url": SRC[k], "label": labels[k], "retrieved_date": RETRIEVED}
+        {"url": SRC[k], "label": labels[k], "retrieved_date": retrieved}
         for k in keys
     ]
 
@@ -111,6 +122,7 @@ IRA_ROWS = [
     (2024, 7000, 1000, ("cola_pdf", "p590a", "cola_page", "ira_topics")),
     (2025, 7000, 1000, ("cola_pdf", "p590a", "cola_page", "ira_topics")),
     (2026, 7500, 1100, ("n_25_67", "ir_2025_111", "cola_page", "p590a", "ira_topics")),
+    (2027, 7500, 1100, ("n_26_66", "ir_2026_136")),
 ]
 
 
@@ -128,6 +140,7 @@ ELECTIVE_402G = {
     2012: 17000, 2013: 17500, 2014: 17500, 2015: 18000, 2016: 18000,
     2017: 18000, 2018: 18500, 2019: 19000, 2020: 19500, 2021: 19500,
     2022: 20500, 2023: 22500, 2024: 23000, 2025: 23500, 2026: 24500,
+    2027: 25500,
 }
 
 # IRC 415(c) annual additions. TSP historical table starts in 2002 (N/A before).
@@ -138,6 +151,7 @@ ADDITIONS_415C = {
     2012: 50000, 2013: 51000, 2014: 52000, 2015: 53000, 2016: 53000,
     2017: 54000, 2018: 55000, 2019: 56000, 2020: 57000, 2021: 58000,
     2022: 61000, 2023: 66000, 2024: 69000, 2025: 70000, 2026: 72000,
+    2027: 75000,
 }
 
 # IRC 414(v)(2)(B)(i) age-50 catch-up for most 401(k)/403(b)/gov. 457/TSP plans.
@@ -150,10 +164,11 @@ CATCHUP_414V_50 = {
     2012: 5500, 2013: 5500, 2014: 5500, 2015: 6000, 2016: 6000,
     2017: 6000, 2018: 6000, 2019: 6000, 2020: 6500, 2021: 6500,
     2022: 6500, 2023: 7500, 2024: 7500, 2025: 7500, 2026: 8000,
+    2027: 8500,
 }
 
 # SECURE 2.0 higher catch-up for ages 60–63, first applicable in 2025.
-CATCHUP_414V_60_63 = {2025: 11250, 2026: 11250}
+CATCHUP_414V_60_63 = {2025: 11250, 2026: 11250, 2027: 11750}
 
 # SIMPLE IRA / SIMPLE 401(k) salary-reduction limit, IRC 408(p)(2)(E).
 # IRS COLA PDF from 1997 (SIMPLE's first year) through 2025; 2026 from Notice
@@ -165,6 +180,7 @@ SIMPLE_ELECTIVE = {
     2012: 11500, 2013: 12000, 2014: 12000, 2015: 12500, 2016: 12500,
     2017: 12500, 2018: 12500, 2019: 13000, 2020: 13500, 2021: 13500,
     2022: 14000, 2023: 15500, 2024: 16000, 2025: 16500, 2026: 17000,
+    2027: 17500,
 }
 
 # IRC 414(v)(2)(B)(ii) SIMPLE catch-up (age 50).
@@ -172,12 +188,13 @@ SIMPLE_CATCHUP_50 = {
     2002: 500, 2003: 1000, 2004: 1500, 2005: 2000, 2006: 2500,
     2007: 2500, 2008: 2500, 2009: 2500, 2010: 2500, 2011: 2500,
     2012: 2500, 2013: 2500, 2014: 2500, 2015: 3000, 2016: 3000,
-    2017: 3000, 2018: 3000, 2019: 3000, 2020: 3500, 2021: 3500,
-    2022: 3500, 2023: 3500, 2024: 3500, 2025: 3500, 2026: 4000,
+    2017: 3000, 2018: 3000, 2019: 3000, 2020: 3000, 2021: 3000,
+    2022: 3000, 2023: 3500, 2024: 3500, 2025: 3500, 2026: 4000,
+    2027: 4000,
 }
 
 # SECURE 2.0 higher SIMPLE catch-up for ages 60–63.
-SIMPLE_CATCHUP_60_63 = {2025: 5250, 2026: 5250}
+SIMPLE_CATCHUP_60_63 = {2025: 5250, 2026: 5250, 2027: 5250}
 
 # 26 CFR § 1.401(a)(9)-9(c) Table 2, applicable for distribution calendar years
 # beginning on or after 1 Jan 2022 (T.D. 9930).
@@ -232,6 +249,8 @@ SINGLE_LIFE_120_PLUS = 1.0
 
 
 def employer_sources(year: int) -> tuple[str, ...]:
+    if year == 2027:
+        return ("n_26_66", "ir_2026_136")
     if year == 2026:
         return ("n_25_67", "ir_2025_111", "cola_page", "tsp_25_3")
     if year == 1990:
@@ -256,7 +275,7 @@ def build() -> dict:
                 "roth_ira",
             ],
             "code_section": "26 U.S.C. § 219(b)",
-            "sources": srcs(*keys),
+            "sources": srcs(*keys, retrieved=UPDATED if year == 2027 else RETRIEVED),
             "notes": (
                 "This is the combined annual contribution limit across all traditional and Roth IRAs. "
                 "It does not apply to rollovers. The deductible amount and Roth eligibility can be "
@@ -296,6 +315,12 @@ def build() -> dict:
                 "who attain age 60, 61, 62, or 63 during the calendar year. From 2026, catch-up "
                 "contributions for some higher-wage participants must be Roth (see Notice 2025-67)."
             )
+        if year == 2027:
+            notes += (
+                " Notice 2026-66 explicitly includes TSP elective deferrals under § 402(g); "
+                "the TSP catch-up columns use its § 414(v) limits. The TSP historical table "
+                "did not yet tabulate 2027 when retrieved on 2026-12-05."
+            )
         employer.append({
             "year": year,
             "applies_to": [
@@ -315,15 +340,19 @@ def build() -> dict:
                 "26 U.S.C. § 414(v)",
                 "26 U.S.C. § 415(c)",
             ],
-            "sources": srcs(*keys),
+            "sources": srcs(*keys, retrieved=UPDATED if year == 2027 else RETRIEVED),
             "notes": notes,
         })
 
     simple = []
     for year, elective in sorted(SIMPLE_ELECTIVE.items()):
         keys = ("n_25_67", "ir_2025_111", "cola_page") if year == 2026 else ("cola_pdf",)
-        if year >= 2023 and year != 2026:
+        if year == 2027:
+            keys = ("n_26_66", "ir_2026_136")
+        elif year >= 2023 and year != 2026:
             keys = ("cola_pdf", "cola_page")
+        elif year in (2020, 2021, 2022):
+            keys = ("cola_pdf", {2020: "n_19_59", 2021: "n_20_79", 2022: "n_21_61"}[year])
         simple.append({
             "year": year,
             "applies_to": ["simple_ira", "simple_401k"],
@@ -334,11 +363,12 @@ def build() -> dict:
                 "26 U.S.C. § 408(p)(2)(E)",
                 "26 U.S.C. § 414(v)(2)(B)(ii)",
             ],
-            "sources": srcs(*keys),
+            "sources": srcs(*keys, retrieved=UPDATED if year in (2020, 2021, 2022, 2027) else RETRIEVED),
             "notes": (
                 "Certain SIMPLE plans of smaller eligible employers have a higher elective limit "
-                "(110% of the regular SIMPLE limit) under SECURE 2.0; that higher figure is "
-                "$18,100 for 2026 (Notice 2025-67) and is not a separate column in this file."
+                "under SECURE 2.0; the higher figure is not a separate column in this file. "
+                + ("It is $19,100 for 2027 (Notice 2026-66)." if year == 2027 else
+                   "It is $18,100 for 2026 (Notice 2025-67).")
             ),
         })
 
@@ -460,8 +490,14 @@ def build() -> dict:
         "meta": {
             "name": "us-retirement-limits",
             "title": "US retirement contribution limits, RMD Uniform Lifetime Table, and IRA-eligible metal rules",
-            "version": "2026.1.0",
-            "retrieved_date": RETRIEVED,
+            "version": "2027.1.0",
+            "retrieved_date": UPDATED,
+            "last_updated": UPDATED,
+            "coverage_years": {
+                "ira_contribution_limits": [1997, 2027],
+                "employer_plan_limits": [1987, 2027],
+                "simple_plan_limits": [1997, 2027],
+            },
             "license_data": "CC-BY-4.0",
             "license_code": "MIT",
             "maintainer": "Lead Partner AS",

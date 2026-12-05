@@ -1,0 +1,33 @@
+name: Official sources
+
+on:
+  schedule:
+    - cron: "23 7 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  sources:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install PDF text extractor
+        run: sudo apt-get update && sudo apt-get install -y poppler-utils
+      - name: Check every dataset source URL
+        id: links
+        run: python3 scripts/check_sources.py
+      - name: Cross-check contribution limits (fail on MISMATCH)
+        if: ${{ !cancelled() }}
+        run: python3 scripts/crosscheck.py --refresh
+      - name: Save verification report
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: source-verification
+          path: VERIFICATION.md

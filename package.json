@@ -1,6 +1,6 @@
 {
   "name": "retirement-limits-data",
-  "version": "2026.1.0",
+  "version": "2027.1.0",
   "private": true,
   "description": "Sourced US IRA, 401(k), TSP, RMD, and IRC 408(m) data. Not published to npm.",
   "type": "module",

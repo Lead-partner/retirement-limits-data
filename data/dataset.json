@@ -2,8 +2,23 @@
   "meta": {
     "name": "us-retirement-limits",
     "title": "US retirement contribution limits, RMD Uniform Lifetime Table, and IRA-eligible metal rules",
-    "version": "2026.1.0",
-    "retrieved_date": "2026-11-13",
+    "version": "2027.1.0",
+    "retrieved_date": "2026-12-05",
+    "last_updated": "2026-12-05",
+    "coverage_years": {
+      "ira_contribution_limits": [
+        1997,
+        2027
+      ],
+      "employer_plan_limits": [
+        1987,
+        2027
+      ],
+      "simple_plan_limits": [
+        1997,
+        2027
+      ]
+    },
     "license_data": "CC-BY-4.0",
     "license_code": "MIT",
     "maintainer": "Lead Partner AS",
@@ -750,6 +765,30 @@
         }
       ],
       "notes": "This is the combined annual contribution limit across all traditional and Roth IRAs. It does not apply to rollovers. The deductible amount and Roth eligibility can be reduced by compensation and AGI phase-out rules that are not encoded in this row. The age-50 IRA catch-up became subject to an annual COLA under the SECURE 2.0 Act and increased to $1,100 for 2026 (IR-2025-111; Notice 2025-67)."
+    },
+    {
+      "year": 2027,
+      "contribution_limit": 7500,
+      "catch_up_age_50": 1100,
+      "total_if_age_50_or_older": 8600,
+      "applies_to": [
+        "traditional_ira",
+        "roth_ira"
+      ],
+      "code_section": "26 U.S.C. § 219(b)",
+      "sources": [
+        {
+          "url": "https://www.irs.gov/pub/irs-drop/n-26-66.pdf",
+          "label": "IRS Notice 2026-66",
+          "retrieved_date": "2026-12-05"
+        },
+        {
+          "url": "https://www.irs.gov/newsroom/401k-limit-increases-to-25500-for-2027-ira-limit-remains-7500",
+          "label": "IRS IR-2026-136 (12 Nov 2026)",
+          "retrieved_date": "2026-12-05"
+        }
+      ],
+      "notes": "This is the combined annual contribution limit across all traditional and Roth IRAs. It does not apply to rollovers. The deductible amount and Roth eligibility can be reduced by compensation and AGI phase-out rules that are not encoded in this row."
     }
   ],
   "employer_plan_limits": [
@@ -2067,6 +2106,39 @@
         }
       ],
       "notes": "The IRC § 402(g) elective-deferral limit is a personal, aggregated limit across 401(k), 403(b), governmental 457(b), and TSP employee deferrals. Agency/employer automatic and matching contributions do not count toward 402(g) but do count toward the § 415(c) annual-additions limit. Catch-up amounts under § 414(v) are in addition to the 402(g) limit and are not annual additions. Beginning in 2025, SECURE 2.0 provides a higher catch-up limit for participants who attain age 60, 61, 62, or 63 during the calendar year. From 2026, catch-up contributions for some higher-wage participants must be Roth (see Notice 2025-67)."
+    },
+    {
+      "year": 2027,
+      "applies_to": [
+        "401k",
+        "403b",
+        "governmental_457b",
+        "thrift_savings_plan"
+      ],
+      "elective_deferral_402g": 25500,
+      "catch_up_age_50_414v": 8500,
+      "catch_up_age_60_63_414v": 11750,
+      "annual_additions_415c": 75000,
+      "tsp_catch_up_age_50": 8500,
+      "tsp_catch_up_age_60_63": 11750,
+      "code_sections": [
+        "26 U.S.C. § 402(g)",
+        "26 U.S.C. § 414(v)",
+        "26 U.S.C. § 415(c)"
+      ],
+      "sources": [
+        {
+          "url": "https://www.irs.gov/pub/irs-drop/n-26-66.pdf",
+          "label": "IRS Notice 2026-66",
+          "retrieved_date": "2026-12-05"
+        },
+        {
+          "url": "https://www.irs.gov/newsroom/401k-limit-increases-to-25500-for-2027-ira-limit-remains-7500",
+          "label": "IRS IR-2026-136 (12 Nov 2026)",
+          "retrieved_date": "2026-12-05"
+        }
+      ],
+      "notes": "The IRC § 402(g) elective-deferral limit is a personal, aggregated limit across 401(k), 403(b), governmental 457(b), and TSP employee deferrals. Agency/employer automatic and matching contributions do not count toward 402(g) but do count toward the § 415(c) annual-additions limit. Catch-up amounts under § 414(v) are in addition to the 402(g) limit and are not annual additions. Beginning in 2025, SECURE 2.0 provides a higher catch-up limit for participants who attain age 60, 61, 62, or 63 during the calendar year. From 2026, catch-up contributions for some higher-wage participants must be Roth (see Notice 2025-67). Notice 2026-66 explicitly includes TSP elective deferrals under § 402(g); the TSP catch-up columns use its § 414(v) limits. The TSP historical table did not yet tabulate 2027 when retrieved on 2026-12-05."
     }
   ],
   "simple_plan_limits": [
@@ -2090,7 +2162,7 @@
           "retrieved_date": "2026-11-13"
         }
       ],
-      "notes": "Certain SIMPLE plans of smaller eligible employers have a higher elective limit (110% of the regular SIMPLE limit) under SECURE 2.0; that higher figure is $18,100 for 2026 (Notice 2025-67) and is not a separate column in this file."
+      "notes": "Certain SIMPLE plans of smaller eligible employers have a higher elective limit under SECURE 2.0; the higher figure is not a separate column in this file. It is $18,100 for 2026 (Notice 2025-67)."
     },
     {
       "year": 1998,
@@ -2112,7 +2184,7 @@
           "retrieved_date": "2026-11-13"
         }
       ],
-      "notes": "Certain SIMPLE plans of smaller eligible employers have a higher elective limit (110% of the regular SIMPLE limit) under SECURE 2.0; that higher figure is $18,100 for 2026 (Notice 2025-67) and is not a separate column in this file."
+      "notes": "Certain SIMPLE plans of smaller eligible employers have a higher elective limit under SECURE 2.0; the higher figure is not a separate column in this file. It is $18,100 for 2026 (Notice 2025-67)."
     },
     {
       "year": 1999,
@@ -2134,7 +2206,7 @@
           "retrieved_date": "2026-11-13"
         }
       ],
-      "notes": "Certain SIMPLE plans of smaller eligible employers have a higher elective limit (110% of the regular SIMPLE limit) under SECURE 2.0; that higher figure is $18,100 for 2026 (Notice 2025-67) and is not a separate column in this file."
+      "notes": "Certain SIMPLE plans of smaller eligible employers have a higher elective limit under SECURE 2.0; the higher figure is not a separate column in this file. It is $18,100 for 2026 (Notice 2025-67)."
     },
     {
       "year": 2000,
@@ -2156,7 +2228,7 @@
           "retrieved_date": "2026-11-13"
         }
       ],
-      "notes": "Certain SIMPLE plans of smaller eligible employers have a higher elective limit (110% of the regular SIMPLE limit) under SECURE 2.0; that higher figure is $18,100 for 2026 (Notice 2025-67) and is not a separate column in this file."
+      "notes": "Certain SIMPLE plans of smaller eligible employers have a higher elective limit under SECURE 2.0; the higher figure is not a separate column in this file. It is $18,100 for 2026 (Notice 2025-67)."
     },
     {
       "year": 2001,
@@ -2178,7 +2250,7 @@
           "retrieved_date": "2026-11-13"
         }
       ],
-      "notes": "Certain SIMPLE plans of smaller eligible employers have a higher elective limit (110% of the regular SIMPLE limit) under SECURE 2.0; that higher figure is $18,100 for 2026 (Notice 2025-67) and is not a separate column in this file."
+      "notes": "Certain SIMPLE plans of smaller eligible employers have a higher elective limit under SECURE 2.0; the higher figure is not a separate column in this file. It is $18,100 for 2026 (Notice 2025-67)."
     },
     {
       "year": 2002,
@@ -2200,7 +2272,7 @@
           "retrieved_date": "2026-11-13"
         }
       ],
-      "notes": "Certain SIMPLE plans of smaller eligible employers have a higher elective limit (110% of the regular SIMPLE limit) under SECURE 2.0; that higher figure is $18,100 for 2026 (Notice 2025-67) and is not a separate column in this file."
+      "notes": "Certain SIMPLE plans of smaller eligible employers have a higher elective limit under SECURE 2.0; the higher figure is not a separate column in this file. It is $18,100 for 2026 (Notice 2025-67)."
     },
     {
       "year": 2003,
@@ -2222,7 +2294,7 @@
           "retrieved_date": "2026-11-13"
         }
       ],
-      "notes": "Certain SIMPLE plans of smaller eligible employers have a higher elective limit (110% of the regular SIMPLE limit) under SECURE 2.0; that higher figure is $18,100 for 2026 (Notice 2025-67) and is not a separate column in this file."
+      "notes": "Certain SIMPLE plans of smaller eligible employers have a higher elective limit under SECURE 2.0; the higher figure is not a separate column in this file. It is $18,100 for 2026 (Notice 2025-67)."
     },
     {
       "year": 2004,
@@ -2244,7 +2316,7 @@
           "retrieved_date": "2026-11-13"
         }
       ],
-      "notes": "Certain SIMPLE plans of smaller eligible employers have a higher elective limit (110% of the regular SIMPLE limit) under SECURE 2.0; that higher figure is $18,100 for 2026 (Notice 2025-67) and is not a separate column in this file."
+      "notes": "Certain SIMPLE plans of smaller eligible employers have a higher elective limit under SECURE 2.0; the higher figure is not a separate column in this file. It is $18,100 for 2026 (Notice 2025-67)."
     },
     {
       "year": 2005,
@@ -2266,7 +2338,7 @@
           "retrieved_date": "2026-11-13"
         }
       ],
-      "notes": "Certain SIMPLE plans of smaller eligible employers have a higher elective limit (110% of the regular SIMPLE limit) under SECURE 2.0; that higher figure is $18,100 for 2026 (Notice 2025-67) and is not a separate column in this file."
+      "notes": "Certain SIMPLE plans of smaller eligible employers have a higher elective limit under SECURE 2.0; the higher figure is not a separate column in this file. It is $18,100 for 2026 (Notice 2025-67)."
     },
     {
       "year": 2006,
@@ -2288,7 +2360,7 @@
           "retrieved_date": "2026-11-13"
         }
       ],
-      "notes": "Certain SIMPLE plans of smaller eligible employers have a higher elective limit (110% of the regular SIMPLE limit) under SECURE 2.0; that higher figure is $18,100 for 2026 (Notice 2025-67) and is not a separate column in this file."
+      "notes": "Certain SIMPLE plans of smaller eligible employers have a higher elective limit under SECURE 2.0; the higher figure is not a separate column in this file. It is $18,100 for 2026 (Notice 2025-67)."
     },
     {
       "year": 2007,
@@ -2310,7 +2382,7 @@
           "retrieved_date": "2026-11-13"
         }
       ],
-      "notes": "Certain SIMPLE plans of smaller eligible employers have a higher elective limit (110% of the regular SIMPLE limit) under SECURE 2.0; that higher figure is $18,100 for 2026 (Notice 2025-67) and is not a separate column in this file."
+      "notes": "Certain SIMPLE plans of smaller eligible employers have a higher elective limit under SECURE 2.0; the higher figure is not a separate column in this file. It is $18,100 for 2026 (Notice 2025-67)."
     },
     {
       "year": 2008,
@@ -2332,7 +2404,7 @@
           "retrieved_date": "2026-11-13"
         }
       ],
-      "notes": "Certain SIMPLE plans of smaller eligible employers have a higher elective limit (110% of the regular SIMPLE limit) under SECURE 2.0; that higher figure is $18,100 for 2026 (Notice 2025-67) and is not a separate column in this file."
+      "notes": "Certain SIMPLE plans of smaller eligible employers have a higher elective limit under SECURE 2.0; the higher figure is not a separate column in this file. It is $18,100 for 2026 (Notice 2025-67)."
     },
     {
       "year": 2009,
@@ -2354,7 +2426,7 @@
           "retrieved_date": "2026-11-13"
         }
       ],
-      "notes": "Certain SIMPLE plans of smaller eligible employers have a higher elective limit (110% of the regular SIMPLE limit) under SECURE 2.0; that higher figure is $18,100 for 2026 (Notice 2025-67) and is not a separate column in this file."
+      "notes": "Certain SIMPLE plans of smaller eligible employers have a higher elective limit under SECURE 2.0; the higher figure is not a separate column in this file. It is $18,100 for 2026 (Notice 2025-67)."
     },
     {
       "year": 2010,
@@ -2376,7 +2448,7 @@
           "retrieved_date": "2026-11-13"
         }
       ],
-      "notes": "Certain SIMPLE plans of smaller eligible employers have a higher elective limit (110% of the regular SIMPLE limit) under SECURE 2.0; that higher figure is $18,100 for 2026 (Notice 2025-67) and is not a separate column in this file."
+      "notes": "Certain SIMPLE plans of smaller eligible employers have a higher elective limit under SECURE 2.0; the higher figure is not a separate column in this file. It is $18,100 for 2026 (Notice 2025-67)."
     },
     {
       "year": 2011,
@@ -2398,7 +2470,7 @@
           "retrieved_date": "2026-11-13"
         }
       ],
-      "notes": "Certain SIMPLE plans of smaller eligible employers have a higher elective limit (110% of the regular SIMPLE limit) under SECURE 2.0; that higher figure is $18,100 for 2026 (Notice 2025-67) and is not a separate column in this file."
+      "notes": "Certain SIMPLE plans of smaller eligible employers have a higher elective limit under SECURE 2.0; the higher figure is not a separate column in this file. It is $18,100 for 2026 (Notice 2025-67)."
     },
     {
       "year": 2012,
@@ -2420,7 +2492,7 @@
           "retrieved_date": "2026-11-13"
         }
       ],
-      "notes": "Certain SIMPLE plans of smaller eligible employers have a higher elective limit (110% of the regular SIMPLE limit) under SECURE 2.0; that higher figure is $18,100 for 2026 (Notice 2025-67) and is not a separate column in this file."
+      "notes": "Certain SIMPLE plans of smaller eligible employers have a higher elective limit under SECURE 2.0; the higher figure is not a separate column in this file. It is $18,100 for 2026 (Notice 2025-67)."
     },
     {
       "year": 2013,
@@ -2442,7 +2514,7 @@
           "retrieved_date": "2026-11-13"
         }
       ],
-      "notes": "Certain SIMPLE plans of smaller eligible employers have a higher elective limit (110% of the regular SIMPLE limit) under SECURE 2.0; that higher figure is $18,100 for 2026 (Notice 2025-67) and is not a separate column in this file."
+      "notes": "Certain SIMPLE plans of smaller eligible employers have a higher elective limit under SECURE 2.0; the higher figure is not a separate column in this file. It is $18,100 for 2026 (Notice 2025-67)."
     },
     {
       "year": 2014,
@@ -2464,7 +2536,7 @@
           "retrieved_date": "2026-11-13"
         }
       ],
-      "notes": "Certain SIMPLE plans of smaller eligible employers have a higher elective limit (110% of the regular SIMPLE limit) under SECURE 2.0; that higher figure is $18,100 for 2026 (Notice 2025-67) and is not a separate column in this file."
+      "notes": "Certain SIMPLE plans of smaller eligible employers have a higher elective limit under SECURE 2.0; the higher figure is not a separate column in this file. It is $18,100 for 2026 (Notice 2025-67)."
     },
     {
       "year": 2015,
@@ -2486,7 +2558,7 @@
           "retrieved_date": "2026-11-13"
         }
       ],
-      "notes": "Certain SIMPLE plans of smaller eligible employers have a higher elective limit (110% of the regular SIMPLE limit) under SECURE 2.0; that higher figure is $18,100 for 2026 (Notice 2025-67) and is not a separate column in this file."
+      "notes": "Certain SIMPLE plans of smaller eligible employers have a higher elective limit under SECURE 2.0; the higher figure is not a separate column in this file. It is $18,100 for 2026 (Notice 2025-67)."
     },
     {
       "year": 2016,
@@ -2508,7 +2580,7 @@
           "retrieved_date": "2026-11-13"
         }
       ],
-      "notes": "Certain SIMPLE plans of smaller eligible employers have a higher elective limit (110% of the regular SIMPLE limit) under SECURE 2.0; that higher figure is $18,100 for 2026 (Notice 2025-67) and is not a separate column in this file."
+      "notes": "Certain SIMPLE plans of smaller eligible employers have a higher elective limit under SECURE 2.0; the higher figure is not a separate column in this file. It is $18,100 for 2026 (Notice 2025-67)."
     },
     {
       "year": 2017,
@@ -2530,7 +2602,7 @@
           "retrieved_date": "2026-11-13"
         }
       ],
-      "notes": "Certain SIMPLE plans of smaller eligible employers have a higher elective limit (110% of the regular SIMPLE limit) under SECURE 2.0; that higher figure is $18,100 for 2026 (Notice 2025-67) and is not a separate column in this file."
+      "notes": "Certain SIMPLE plans of smaller eligible employers have a higher elective limit under SECURE 2.0; the higher figure is not a separate column in this file. It is $18,100 for 2026 (Notice 2025-67)."
     },
     {
       "year": 2018,
@@ -2552,7 +2624,7 @@
           "retrieved_date": "2026-11-13"
         }
       ],
-      "notes": "Certain SIMPLE plans of smaller eligible employers have a higher elective limit (110% of the regular SIMPLE limit) under SECURE 2.0; that higher figure is $18,100 for 2026 (Notice 2025-67) and is not a separate column in this file."
+      "notes": "Certain SIMPLE plans of smaller eligible employers have a higher elective limit under SECURE 2.0; the higher figure is not a separate column in this file. It is $18,100 for 2026 (Notice 2025-67)."
     },
     {
       "year": 2019,
@@ -2574,7 +2646,7 @@
           "retrieved_date": "2026-11-13"
         }
       ],
-      "notes": "Certain SIMPLE plans of smaller eligible employers have a higher elective limit (110% of the regular SIMPLE limit) under SECURE 2.0; that higher figure is $18,100 for 2026 (Notice 2025-67) and is not a separate column in this file."
+      "notes": "Certain SIMPLE plans of smaller eligible employers have a higher elective limit under SECURE 2.0; the higher figure is not a separate column in this file. It is $18,100 for 2026 (Notice 2025-67)."
     },
     {
       "year": 2020,
@@ -2583,7 +2655,7 @@
         "simple_401k"
       ],
       "elective_deferral": 13500,
-      "catch_up_age_50_414v": 3500,
+      "catch_up_age_50_414v": 3000,
       "catch_up_age_60_63_414v": null,
       "code_sections": [
         "26 U.S.C. § 408(p)(2)(E)",
@@ -2593,10 +2665,15 @@
         {
           "url": "https://www.irs.gov/pub/foia/ig/tege/cola-table-dci005ma4578824.pdf",
           "label": "IRS Prior Years COLA Tables PDF",
-          "retrieved_date": "2026-11-13"
+          "retrieved_date": "2026-12-05"
+        },
+        {
+          "url": "https://www.irs.gov/pub/irs-drop/n-19-59.pdf",
+          "label": "IRS Notice 2019-59 (2020 limits)",
+          "retrieved_date": "2026-12-05"
         }
       ],
-      "notes": "Certain SIMPLE plans of smaller eligible employers have a higher elective limit (110% of the regular SIMPLE limit) under SECURE 2.0; that higher figure is $18,100 for 2026 (Notice 2025-67) and is not a separate column in this file."
+      "notes": "Certain SIMPLE plans of smaller eligible employers have a higher elective limit under SECURE 2.0; the higher figure is not a separate column in this file. It is $18,100 for 2026 (Notice 2025-67)."
     },
     {
       "year": 2021,
@@ -2605,7 +2682,7 @@
         "simple_401k"
       ],
       "elective_deferral": 13500,
-      "catch_up_age_50_414v": 3500,
+      "catch_up_age_50_414v": 3000,
       "catch_up_age_60_63_414v": null,
       "code_sections": [
         "26 U.S.C. § 408(p)(2)(E)",
@@ -2615,10 +2692,15 @@
         {
           "url": "https://www.irs.gov/pub/foia/ig/tege/cola-table-dci005ma4578824.pdf",
           "label": "IRS Prior Years COLA Tables PDF",
-          "retrieved_date": "2026-11-13"
+          "retrieved_date": "2026-12-05"
+        },
+        {
+          "url": "https://www.irs.gov/pub/irs-drop/n-20-79.pdf",
+          "label": "IRS Notice 2020-79 (2021 limits)",
+          "retrieved_date": "2026-12-05"
         }
       ],
-      "notes": "Certain SIMPLE plans of smaller eligible employers have a higher elective limit (110% of the regular SIMPLE limit) under SECURE 2.0; that higher figure is $18,100 for 2026 (Notice 2025-67) and is not a separate column in this file."
+      "notes": "Certain SIMPLE plans of smaller eligible employers have a higher elective limit under SECURE 2.0; the higher figure is not a separate column in this file. It is $18,100 for 2026 (Notice 2025-67)."
     },
     {
       "year": 2022,
@@ -2627,7 +2709,7 @@
         "simple_401k"
       ],
       "elective_deferral": 14000,
-      "catch_up_age_50_414v": 3500,
+      "catch_up_age_50_414v": 3000,
       "catch_up_age_60_63_414v": null,
       "code_sections": [
         "26 U.S.C. § 408(p)(2)(E)",
@@ -2637,10 +2719,15 @@
         {
           "url": "https://www.irs.gov/pub/foia/ig/tege/cola-table-dci005ma4578824.pdf",
           "label": "IRS Prior Years COLA Tables PDF",
-          "retrieved_date": "2026-11-13"
+          "retrieved_date": "2026-12-05"
+        },
+        {
+          "url": "https://www.irs.gov/pub/irs-drop/n-21-61.pdf",
+          "label": "IRS Notice 2021-61 (2022 limits)",
+          "retrieved_date": "2026-12-05"
         }
       ],
-      "notes": "Certain SIMPLE plans of smaller eligible employers have a higher elective limit (110% of the regular SIMPLE limit) under SECURE 2.0; that higher figure is $18,100 for 2026 (Notice 2025-67) and is not a separate column in this file."
+      "notes": "Certain SIMPLE plans of smaller eligible employers have a higher elective limit under SECURE 2.0; the higher figure is not a separate column in this file. It is $18,100 for 2026 (Notice 2025-67)."
     },
     {
       "year": 2023,
@@ -2667,7 +2754,7 @@
           "retrieved_date": "2026-11-13"
         }
       ],
-      "notes": "Certain SIMPLE plans of smaller eligible employers have a higher elective limit (110% of the regular SIMPLE limit) under SECURE 2.0; that higher figure is $18,100 for 2026 (Notice 2025-67) and is not a separate column in this file."
+      "notes": "Certain SIMPLE plans of smaller eligible employers have a higher elective limit under SECURE 2.0; the higher figure is not a separate column in this file. It is $18,100 for 2026 (Notice 2025-67)."
     },
     {
       "year": 2024,
@@ -2694,7 +2781,7 @@
           "retrieved_date": "2026-11-13"
         }
       ],
-      "notes": "Certain SIMPLE plans of smaller eligible employers have a higher elective limit (110% of the regular SIMPLE limit) under SECURE 2.0; that higher figure is $18,100 for 2026 (Notice 2025-67) and is not a separate column in this file."
+      "notes": "Certain SIMPLE plans of smaller eligible employers have a higher elective limit under SECURE 2.0; the higher figure is not a separate column in this file. It is $18,100 for 2026 (Notice 2025-67)."
     },
     {
       "year": 2025,
@@ -2721,7 +2808,7 @@
           "retrieved_date": "2026-11-13"
         }
       ],
-      "notes": "Certain SIMPLE plans of smaller eligible employers have a higher elective limit (110% of the regular SIMPLE limit) under SECURE 2.0; that higher figure is $18,100 for 2026 (Notice 2025-67) and is not a separate column in this file."
+      "notes": "Certain SIMPLE plans of smaller eligible employers have a higher elective limit under SECURE 2.0; the higher figure is not a separate column in this file. It is $18,100 for 2026 (Notice 2025-67)."
     },
     {
       "year": 2026,
@@ -2753,7 +2840,34 @@
           "retrieved_date": "2026-11-13"
         }
       ],
-      "notes": "Certain SIMPLE plans of smaller eligible employers have a higher elective limit (110% of the regular SIMPLE limit) under SECURE 2.0; that higher figure is $18,100 for 2026 (Notice 2025-67) and is not a separate column in this file."
+      "notes": "Certain SIMPLE plans of smaller eligible employers have a higher elective limit under SECURE 2.0; the higher figure is not a separate column in this file. It is $18,100 for 2026 (Notice 2025-67)."
+    },
+    {
+      "year": 2027,
+      "applies_to": [
+        "simple_ira",
+        "simple_401k"
+      ],
+      "elective_deferral": 17500,
+      "catch_up_age_50_414v": 4000,
+      "catch_up_age_60_63_414v": 5250,
+      "code_sections": [
+        "26 U.S.C. § 408(p)(2)(E)",
+        "26 U.S.C. § 414(v)(2)(B)(ii)"
+      ],
+      "sources": [
+        {
+          "url": "https://www.irs.gov/pub/irs-drop/n-26-66.pdf",
+          "label": "IRS Notice 2026-66",
+          "retrieved_date": "2026-12-05"
+        },
+        {
+          "url": "https://www.irs.gov/newsroom/401k-limit-increases-to-25500-for-2027-ira-limit-remains-7500",
+          "label": "IRS IR-2026-136 (12 Nov 2026)",
+          "retrieved_date": "2026-12-05"
+        }
+      ],
+      "notes": "Certain SIMPLE plans of smaller eligible employers have a higher elective limit under SECURE 2.0; the higher figure is not a separate column in this file. It is $19,100 for 2027 (Notice 2026-66)."
     }
   ],
   "rmd_uniform_lifetime": {
