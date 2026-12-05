@@ -75,6 +75,10 @@ IRC § 408(m) generally treats an IRA's purchase of a collectible (including a m
 
 The CSV records the CME Group (COMEX / NYMEX) delivery minima as they stood when we read the rulebooks on 13 November 2026: gold 995, silver 999, platinum 99.95%, palladium 99.95%. Exchange rules can change. The file does not decide whether any particular coin or bar is IRA-eligible.
 
+## Example use
+
+The Uniform Lifetime Table in `data/rmd-uniform-lifetime.csv` powers a free [RMD calculator](https://goldiraaccounts.net/rmd-calculator/) maintained by the same publisher. It does not project future balances; it divides a prior year-end balance by the table divisor. An embeddable version (an iframe with a short attribution link) and its copy-paste snippet are on that page.
+
 ## License
 
 - Data in `data/` is [CC BY 4.0](LICENSE-DATA). Please attribute this repository and keep the source citations.
@@ -93,13 +97,13 @@ python3 -m unittest discover -s tests -p 'test_*.py'
 python3 scripts/crosscheck.py
 ```
 
-GitHub Actions runs the build, structural validation, and offline tests on every push and pull request, and fails if generated data differs from the committed files. Those checks establish internal consistency, not historical accuracy.
+The repository includes a GitHub Actions workflow, [`validate.yml`](.github/workflows/validate.yml), that runs the build, structural validation, and offline tests and fails if generated data differs from the committed files. While Actions is turned off for this repository, the maintainer runs the same commands locally before each release: `python3 scripts/build_dataset.py && git diff --exit-code -- data`; `python3 scripts/validate.py`; `node tests/test_loader.js`; `python3 -m unittest discover -s tests -p 'test_*.py'`. Those checks establish internal consistency, not historical accuracy.
 
 `crosscheck.py` downloads and extracts separate official publications and compares every populated contribution-limit value by year and field against a source different from the CSV row's primary URL. See [`VERIFICATION.md`](VERIFICATION.md) for the generated results, including every mismatch and value without usable second-source evidence. This check does not verify RMD tables, metals, eligibility rules, or notes. IRA totals are checked by arithmetic from source components. Sources are cached in `.cache/` for up to 24 hours; pass `--refresh` to redownload. PDF extraction uses `pdftotext` (Poppler), or optional `pypdf`; without either, PDF comparisons are explicitly reported as unavailable.
 
 ## Maintenance
 
-When the IRS publishes next year's limits each fall, a dataset release follows. The weekly [`sources.yml`](.github/workflows/sources.yml) workflow checks source links and runs the independent cross-check; it can also be run manually. Mismatches fail the check. In the source-link check, HTTP 403 or TLS/connection errors from `irs.gov` or `cmegroup.com` (including subdomains) after retries with a browser-like User-Agent are warnings: "bot-protected host; resolution unverified from CI". Other HTTP errors and failures from every other host remain errors. Unavailable comparisons are reported explicitly. Each run saves its verification report as a workflow artifact; the committed report is a dated snapshot.
+When the IRS publishes next year's limits each fall, a dataset release follows. The repository includes [`sources.yml`](.github/workflows/sources.yml), a weekly workflow, for when Actions is enabled. It checks source links and runs the independent cross-check; it can also be run manually. Until then, the source-link check and cross-check are run manually before each release. Mismatches fail the check. In the source-link check, HTTP 403 or TLS/connection errors from `irs.gov` or `cmegroup.com` (including subdomains) after retries with a browser-like User-Agent are warnings: "bot-protected host; resolution unverified from CI". Other HTTP errors and failures from every other host remain errors. Unavailable comparisons are reported explicitly. Each workflow run saves its verification report as a workflow artifact; the committed [`VERIFICATION.md`](VERIFICATION.md) is a dated snapshot showing the date of the last run.
 
 To report an error, open a repository issue with the table, year, field, and an official source supporting the correction.
 
